@@ -1,26 +1,277 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────────────────────────────────────────
+   Ino design tokens — taken from the Ino App Figma variables
+   (⭐ brand, 🖼️ bg, 📝 text, 📐 stroke, 🚦 state, 🔘 rounded,
+   box-shadow, controls). Dark values are derived for the panel.
+   ─────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* brand / primary (blue-violet) */
+  --primary-50: #eff2ff;
+  --primary-100: #e2e6ff;
+  --primary-200: #c7ceff;
+  --primary-300: #a5abff;
+  --primary-400: #8780ff;
+  --primary-500: #694ffd;
+  --primary-600: #5a35f2;
+  --primary-700: #4c28d6;
+  --primary-950: #22194c;
+  --secondary-500: #c93efe;
+  --secondary-200: #f0c6ff;
+
+  /* surfaces (🖼️ bg) */
+  --canvas: #f4f4f6;
+  --surface: #ffffff;           /* bg/0   */
+  --surface-2: #f7f7f7;         /* bg/50  */
+  --surface-3: #ebebeb;         /* bg/200 */
+  --overlay: rgba(23, 23, 23, 0.32);
+  --glass: rgba(255, 255, 255, 0.72);
+
+  /* strokes (📐 stroke) */
+  --line: #ebebeb;              /* stroke/200 */
+  --line-strong: #d4d4d4;
+
+  /* text (📝 text) */
+  --ink: #171717;               /* text/950 */
+  --ink-2: #5c5c5c;             /* text/600 */
+  --ink-3: #a3a3a3;             /* text/400 */
+
+  /* states (🚦 state) */
+  --success: #00c951;  --success-soft: #f0fdf4; --success-ink: #016630;
+  --error: #fb2c36;    --error-soft: #fef2f2;   --error-ink: #9f0712;  --error-200: #ffc9c9;
+  --warning: #ff6900;  --warning-soft: #fff7ed; --warning-ink: #9f2d00;
+  --info: #2b7fff;     --info-soft: #eff6ff;    --info-ink: #162456;   --info-200: #bedbff;
+  --caution: #fe9a00;  --caution-soft: #fffbeb; --caution-ink: #461901; --caution-200: #fee685;
+
+  /* chart palette */
+  --chart-1: #694ffd;
+  --chart-2: #c93efe;
+  --chart-3: #00c951;
+  --chart-4: #ff6900;
+  --chart-5: #2b7fff;
+  --chart-6: #fe9a00;
+  --chart-grid: #ebebeb;
+
+  /* shadows (box-shadow/❐ shadow-down, ◉ shadow-ring) */
+  --shadow-xs: 0 1px 2px rgba(23, 23, 23, 0.05);
+  /* box-shadow/◉ shadow-ring/xs — effect/200 ring + 950-alpha-5 drop */
+  --shadow-ring: 0 0 0 1px var(--line), 0 1px 2px rgba(23, 23, 23, 0.05);
+  --card-highlight: inset 0 0 0 0 transparent;
+  --shadow-md: 0 2px 4px -2px rgba(23, 23, 23, 0.1), 0 4px 6px -1px rgba(23, 23, 23, 0.1);
+  --shadow-lg: 0 4px 6px -4px rgba(23, 23, 23, 0.1), 0 10px 15px -3px rgba(23, 23, 23, 0.1);
+  --shadow-fancy: 0 1px 2px rgba(34, 25, 76, 0.5), 0 0 0 1px var(--primary-500);
+}
+
+.dark {
+  --primary-50: rgba(124, 102, 255, 0.12);
+  --primary-100: rgba(124, 102, 255, 0.2);
+  --primary-200: rgba(124, 102, 255, 0.34);
+  --primary-300: #6f5cff;
+  --primary-400: #9d8dff;
+  --primary-500: #7c66ff;
+  --primary-600: #a597ff;
+  --primary-700: #c3baff;
+  --primary-950: #e5e0ff;
+  --secondary-200: rgba(201, 62, 254, 0.25);
+
+  --canvas: #09090c;
+  --surface: #111116;
+  --surface-2: #17171d;
+  --surface-3: #22222a;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --glass: rgba(17, 17, 22, 0.72);
+
+  --line: #23232b;
+  --line-strong: #33333d;
+
+  --ink: #f4f4f6;
+  --ink-2: #a5a5b0;
+  --ink-3: #6b6b78;
+
+  --success-soft: rgba(0, 201, 81, 0.12);   --success-ink: #4ade80;
+  --error-soft: rgba(251, 44, 54, 0.12);    --error-ink: #ff8a8f;  --error-200: rgba(251, 44, 54, 0.3);
+  --warning-soft: rgba(255, 105, 0, 0.12);  --warning-ink: #ffa45c;
+  --info-soft: rgba(43, 127, 255, 0.12);    --info-ink: #8ec5ff;   --info-200: rgba(43, 127, 255, 0.3);
+  --caution-soft: rgba(254, 154, 0, 0.12);  --caution-ink: #ffd166; --caution-200: rgba(254, 154, 0, 0.3);
+
+  --chart-1: #7c66ff;
+  --chart-grid: #23232b;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-ring: 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-md: 0 2px 4px -2px rgba(0, 0, 0, 0.5), 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 6px -4px rgba(0, 0, 0, 0.5), 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --shadow-fancy: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--primary-500);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Yekan Bakh FaNum VF", "Yekan Bakh", var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-950: var(--primary-950);
+  --color-secondary-500: var(--secondary-500);
+  --color-secondary-200: var(--secondary-200);
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-glass: var(--glass);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-ink: var(--success-ink);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+  --color-error-ink: var(--error-ink);
+  --color-error-200: var(--error-200);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-ink: var(--warning-ink);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+  --color-info-200: var(--info-200);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-caution-ink: var(--caution-ink);
+  --color-caution-200: var(--caution-200);
+
+  /* 🔘 rounded */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-ring: var(--shadow-ring);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-fancy: var(--shadow-fancy);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* A grid with no column count gets one shrinkable column, so wide content
+   (tables, heatmaps, long tab bars) can never push the page wider than the screen.
+   Sits in the base layer so any grid-cols-* utility still wins. */
+@layer base {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
+html {
+  background: var(--canvas);
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "tnum";
+}
+
+::selection {
+  background: var(--primary-200);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.brand-gradient {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(94deg, var(--secondary-500) 0%, #694ffd 45%);
+}
+
+/* product-fancy/🟣 primary — the app's main button */
+.btn-fancy {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
+  background-color: #694ffd;
+  box-shadow: 0 1px 2px rgba(34, 25, 76, 0.5), 0 0 0 1px #694ffd, inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.dark .btn-fancy {
+  background-color: #6f58ff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 1px #7c66ff, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Every panel box: shadow-ring/xs from Figma, radius 16 */
+.card {
+  position: relative;
+  min-width: 0;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-ring), var(--card-highlight);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");
+}
+
+.dot-grid {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(0, 201, 81, 0.5); }
+  100% { box-shadow: 0 0 0 8px rgba(0, 201, 81, 0); }
+}
+.live-dot {
+  animation: pulse-ring 1.6s infinite;
+}
+
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
