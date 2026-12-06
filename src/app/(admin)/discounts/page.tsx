@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BadgePercent, CalendarRange, Copy, Pause, Pencil, Play, Plus, Ticket, Users } from "lucide-react";
+import { BadgePercent, CalendarRange, Copy, Pause, Pencil, Play, Plus, Ticket, Users } from "@/components/icons";
 import { useState } from "react";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

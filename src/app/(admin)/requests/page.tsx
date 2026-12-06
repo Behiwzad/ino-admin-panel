@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Clock3, FileText, MapPin, MessageSquareWarning, Phone, ShieldCheck, Store, UserRound, XCircle } from "lucide-react";
+import { CheckCircle2, Clock3, FileText, MapPin, MessageSquareWarning, Phone, ShieldCheck, Store, UserRound, XCircle } from "@/components/icons";
 import { useMemo, useState } from "react";
 import { Badge, StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -79,7 +79,12 @@ export default function RequestsPage() {
       <div className="grid gap-4 lg:grid-cols-[380px_1fr]">
         {/* list */}
         <Card className="max-h-[calc(100dvh-260px)] overflow-y-auto p-2 lg:sticky lg:top-24">
-          {filtered.length === 0 && <Empty title="صف خالی است" desc="درخواستی با این فیلتر وجود ندارد." icon={<CheckCircle2 />} />}
+          {filtered.length === 0 &&
+            (q ? (
+              <Empty compact variant="search" title="نتیجه‌ای پیدا نشد" desc="درخواستی با این عبارت در این صف نیست." action={<Button size="sm" onClick={() => setQ("")}>پاک کردن جست‌وجو</Button>} />
+            ) : (
+              <Empty compact variant="done" title="صف خالی است" desc="درخواستی در این وضعیت باقی نمانده. کارِ این صف تمام شده است." action={tab !== "all" ? <Button size="sm" onClick={() => setTab("all" as Tab)}>نمایش همه درخواست‌ها</Button> : undefined} />
+            ))}
           <AnimatePresence initial={false}>
             {filtered.map((r) => (
               <motion.button
@@ -235,7 +240,7 @@ export default function RequestsPage() {
             </motion.div>
           ) : (
             <Card>
-              <Empty title="یک درخواست را انتخاب کنید" desc="جزئیات درخواست برای بررسی اینجا نمایش داده می‌شود." />
+              <Empty variant="select" title="یک درخواست را انتخاب کنید" desc="از فهرست کنار، درخواستی را انتخاب کنید تا مدارک و جزئیات آن برای بررسی اینجا نمایش داده شود." />
             </Card>
           )}
         </AnimatePresence>

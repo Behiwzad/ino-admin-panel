@@ -15,7 +15,7 @@ import {
   UserPlus,
   Wallet,
   XCircle,
-} from "lucide-react";
+} from "@/components/icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Area, Bar, BarChart, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";

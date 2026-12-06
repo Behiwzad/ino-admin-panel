@@ -1,7 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Ban, CheckCircle2, Edit3, Eye, KeyRound, Monitor, Moon, Pencil, Plus, ScrollText, Shield, Smartphone, Sun, UserPlus, Wallet } from "lucide-react";
+import { motion } from "framer-motion";
+import { Ban, CheckCircle2, Edit3, Eye, KeyRound, Monitor, Moon, Pencil, Plus, ScrollText, Shield, Smartphone, Sun, UserPlus, Wallet } from "@/components/icons";
 import { useTheme } from "next-themes";
 import { useState } from "react";
 import { useMounted } from "@/lib/hooks";
@@ -67,8 +67,8 @@ export default function SettingsPage() {
         ]}
       />
 
-      <AnimatePresence mode="wait">
-        <motion.div key={tab} initial={{ opacity: 0, y: 8, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, filter: "blur(6px)" }} transition={{ duration: 0.3 }}>
+      {/* new tab renders straight away (no waiting on the old tab's exit), with a short blur-in */}
+      <motion.div key={tab} initial={{ opacity: 0, y: 6, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}>
           {tab === "general" && (
             <div className="grid gap-4 xl:grid-cols-2">
               <Card>
@@ -281,8 +281,7 @@ export default function SettingsPage() {
               </div>
             </Card>
           )}
-        </motion.div>
-      </AnimatePresence>
+      </motion.div>
 
       <Modal
         open={invite}

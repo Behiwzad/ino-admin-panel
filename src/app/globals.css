@@ -108,7 +108,7 @@
 }
 
 @theme inline {
-  --font-sans: "Yekan Bakh FaNum VF", "Yekan Bakh", var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-yekan), "Yekan Bakh FaNum VF", "Yekan Bakh", var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
 
   --color-primary-50: var(--primary-50);
   --color-primary-100: var(--primary-100);
@@ -194,9 +194,38 @@ body {
   background: var(--primary-200);
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+/* Custom scrollbar — slim rounded thumb in the brand neutrals, brand colour on hover */
+:root {
+  --scroll-thumb: #d4d4d8;
+  --scroll-thumb-hover: var(--primary-400);
+}
+.dark {
+  --scroll-thumb: #2e2e38;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
 }
 
 .brand-gradient {
@@ -217,13 +246,15 @@ body {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 1px #7c66ff, inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-/* Every panel box: shadow-ring/xs from Figma, radius 16 */
-.card {
-  position: relative;
-  min-width: 0;
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: var(--shadow-ring), var(--card-highlight);
+@layer components {
+  /* Every panel box: shadow-ring/xs from Figma, radius 16 */
+  .card {
+    position: relative;
+    min-width: 0;
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow-ring), var(--card-highlight);
+  }
 }
 
 .no-scrollbar {

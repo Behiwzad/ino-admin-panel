@@ -1,13 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Ban, CalendarCheck2, CheckCircle2, Clock, MapPin, Phone, Sparkles, Star, Store, Wallet } from "lucide-react";
+import { ArrowRight, Ban, CheckCircle2, Clock, MapPin, Phone, Sparkles, Star, Store, Wallet } from "@/components/icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { axisProps } from "@/components/charts";
 import { Badge, StatusBadge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonClass } from "@/components/ui/button";
 import { Card, CardHeader, Row } from "@/components/ui/card";
 import { ChartTooltip, MiniStat } from "@/components/ui/kit";
 import { Avatar, Empty, Progress, SalonLogo, Stars, Switch } from "@/components/ui/misc";
@@ -53,7 +53,7 @@ export function SalonDetail({ id }: { id: string }) {
     [salon],
   );
 
-  if (!salon) return <Empty title="سالن پیدا نشد" action={<Link href="/salons" className="text-primary-500">بازگشت به سالن‌ها</Link>} />;
+  if (!salon) return <Empty variant="404" title="سالن پیدا نشد" desc="این سالن وجود ندارد یا حذف شده است. شناسه را بررسی کنید یا از فهرست سالن‌ها دوباره انتخاب کنید." action={<Link href="/salons" className={buttonClass({ variant: "primary", size: "sm" })}>بازگشت به سالن‌ها</Link>} />;
   const type = typeById(salon.typeId);
 
   return (
@@ -267,7 +267,7 @@ export function SalonDetail({ id }: { id: string }) {
                   <DataTable
                     rows={payouts}
                     rowKey={(w) => w.id}
-                    empty={<Empty title="هنوز برداشتی ثبت نشده" />}
+                    empty={<Empty compact title="هنوز برداشتی ثبت نشده" desc="درخواست‌های برداشت این سالن پس از ثبت، اینجا فهرست می‌شوند." />}
                     columns={[
                       { key: "id", header: "کد", cell: (w) => <span dir="ltr" className="font-mono text-xs">{w.id}</span> },
                       { key: "a", header: "مبلغ", cell: (w) => <span className="font-bold">{toman(w.amount)}</span> },
@@ -303,7 +303,7 @@ export function SalonDetail({ id }: { id: string }) {
               <div className="space-y-3 xl:col-span-2">
                 {reviews.length === 0 && (
                   <Card>
-                    <Empty title="نظری ثبت نشده" icon={<CalendarCheck2 />} />
+                    <Empty variant="chat" title="هنوز نظری ثبت نشده" desc="بعد از اولین رزرو و امتیازدهی مشتریان، نظرات این سالن اینجا نمایش داده می‌شود." />
                   </Card>
                 )}
                 {reviews.map((r) => (

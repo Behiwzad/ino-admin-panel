@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Bell, CalendarClock, MessageSquare, Send, Smartphone } from "lucide-react";
+import { Bell, CalendarClock, MessageSquare, Send, Smartphone } from "@/components/icons";
 import { useState } from "react";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

@@ -12,7 +12,7 @@ import {
   Sun,
   UserRound,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -58,7 +58,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 function SidebarContent({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const path = usePathname();
   return (
-    <nav className="no-scrollbar flex-1 space-y-3 overflow-y-auto overflow-x-hidden px-3 pb-2 [@media(max-height:820px)]:space-y-1 [@media(max-height:820px)]:pb-1">
+    <nav className="no-scrollbar flex-1 space-y-3 overflow-y-auto overflow-x-hidden px-3 py-3 [@media(max-height:820px)]:space-y-1 [@media(max-height:820px)]:py-2">
       {NAV.map((g) => (
         <div key={g.title}>
           <p className={cn("mb-1 px-3 text-[11px] font-semibold leading-4 text-ink-3 transition-opacity", collapsed && "lg:opacity-0")}>{g.title}</p>
@@ -126,25 +126,26 @@ function Sidebar({ collapsed, setCollapsed }: { collapsed: boolean; setCollapsed
       transition={{ type: "spring", stiffness: 300, damping: 34 }}
       className="sticky top-0 z-30 hidden h-dvh shrink-0 flex-col border-l border-line bg-surface lg:flex"
     >
-      <div className="flex h-16 shrink-0 items-center gap-3 px-5">
-        <InoMark size={34} />
+      {/* header row shares the topbar's 72px height and bottom border, so one line runs across the whole app */}
+      <div className="flex h-[72px] shrink-0 items-center gap-3 border-b border-line px-[22px]">
+        <InoMark size={38} />
         <div className={cn("min-w-0 transition-opacity", collapsed && "opacity-0")}>
           <p className="text-lg font-black leading-5 text-ink">اینو</p>
-          <p className="text-[11px] text-ink-3">پنل مدیریت پلتفرم</p>
+          <p className="truncate text-[11px] text-ink-3">پنل مدیریت پلتفرم</p>
         </div>
       </div>
+      {/* collapse toggle sits on the seam between the sidebar and the content, right on the header line */}
+      <button
+        onClick={() => setCollapsed(!collapsed)}
+        aria-label={collapsed ? "باز کردن منو" : "جمع کردن منو"}
+        title={collapsed ? "باز کردن منو" : "جمع کردن منو"}
+        className="absolute -left-3 top-[60px] z-10 grid size-6 place-items-center rounded-full bg-surface text-ink-3 shadow-ring transition-colors hover:text-primary-500"
+      >
+        <motion.span animate={{ rotate: collapsed ? 180 : 0 }} className="grid place-items-center">
+          <ChevronsRight className="size-3.5" />
+        </motion.span>
+      </button>
       <SidebarContent collapsed={collapsed} />
-      <div className="border-t border-line p-2">
-        <button
-          onClick={() => setCollapsed(!collapsed)}
-          className="flex h-9 w-full items-center gap-3 rounded-full px-3 text-sm font-semibold text-ink-2 hover:bg-surface-2"
-        >
-          <motion.span animate={{ rotate: collapsed ? 180 : 0 }}>
-            <ChevronsRight className="size-[18px]" />
-          </motion.span>
-          <span className={cn("transition-opacity", collapsed && "opacity-0")}>جمع کردن منو</span>
-        </button>
-      </div>
     </motion.aside>
   );
 }
@@ -162,9 +163,9 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
           >
-            <div className="flex h-16 items-center justify-between px-5">
+            <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-line px-5">
               <div className="flex items-center gap-3">
-                <InoMark size={34} />
+                <InoMark size={38} />
                 <p className="text-lg font-black">اینو</p>
               </div>
               <button onClick={onClose} className="grid size-9 place-items-center rounded-full shadow-ring">

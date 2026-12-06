@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownLeft, ArrowUpRight, Download, Landmark, PiggyBank, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Download, Landmark, PiggyBank, ShieldCheck, Wallet } from "@/components/icons";
 import { useMemo, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Donut, axisProps } from "@/components/charts";
@@ -196,7 +196,7 @@ export default function FinancePage() {
             <SearchBox value={q} onChange={setQ} placeholder="طرف حساب یا شماره پیگیری" className="w-full sm:w-60" />
           </div>
         </div>
-        <DataTable rows={filtered} columns={columns} rowKey={(t) => t.id} />
+        <DataTable rows={filtered} columns={columns} rowKey={(t) => t.id} onReset={() => { setType("all"); setStatus("all"); setQ(""); }} />
       </Card>
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, Briefcase, Crown, Scissors, Star, UserX } from "lucide-react";
+import { Award, Briefcase, Crown, Scissors, Star, UserX } from "@/components/icons";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { StatusBadge } from "@/components/ui/badge";
@@ -114,7 +114,7 @@ export default function ExpertsPage() {
             <SearchBox value={q} onChange={setQ} placeholder="نام، تخصص یا سالن" className="w-full sm:w-64" />
           </div>
         </div>
-        <DataTable rows={filtered} columns={columns} rowKey={(e) => e.id} onRowClick={setSel} />
+        <DataTable rows={filtered} columns={columns} rowKey={(e) => e.id} onRowClick={setSel} onReset={() => { setRole("all"); setStatus("all"); setQ(""); }} />
       </Card>
 
       <Drawer

@@ -9,14 +9,14 @@ import {
   Flower2,
   Hand,
   HeartPulse,
-  type LucideIcon,
+  type IconType,
   Plus,
   Scissors,
   Smile,
   Sparkles,
   Store,
   Zap,
-} from "lucide-react";
+} from "@/components/icons";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ import { SALONS, SALON_TYPES, SERVICES, TIERS, type SalonType, type Tier } from 
 import { fa, toman } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
-const ICONS: Record<string, LucideIcon> = {
+const ICONS: Record<string, IconType> = {
   barber: Scissors,
   gym: Dumbbell,
   pet: Dog,

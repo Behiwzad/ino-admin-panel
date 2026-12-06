@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, CalendarX2, CheckCircle2, Download, Hand, RotateCcw, Tag, UserRound } from "lucide-react";
+import { CalendarClock, CalendarX2, CheckCircle2, Download, Hand, RotateCcw, Tag, UserRound } from "@/components/icons";
 import { useMemo, useState } from "react";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { Badge, StatusBadge } from "@/components/ui/badge";
@@ -145,7 +145,7 @@ export default function BookingsPage() {
             <SearchBox value={q} onChange={setQ} placeholder="کد رزرو، مشتری یا سالن" className="w-full sm:w-64" />
           </div>
         </div>
-        <DataTable rows={filtered} columns={columns} rowKey={(b) => b.id} onRowClick={setSel} />
+        <DataTable rows={filtered} columns={columns} rowKey={(b) => b.id} onRowClick={setSel} onReset={() => { setTab("all"); setPay("all"); setQ(""); }} />
       </Card>
 
       <Drawer

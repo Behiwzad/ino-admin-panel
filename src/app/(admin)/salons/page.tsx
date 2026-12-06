@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, CheckCircle2, Download, MoreHorizontal, Sparkles, Star, Store } from "lucide-react";
+import { Ban, CheckCircle2, Download, MoreHorizontal, Sparkles, Star, Store } from "@/components/icons";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { StatusBadge } from "@/components/ui/badge";
@@ -159,7 +159,7 @@ export default function SalonsPage() {
             <SearchBox value={q} onChange={setQ} placeholder="نام، مالک یا کد سالن" className="w-full sm:w-60" />
           </div>
         </div>
-        <DataTable rows={filtered} columns={columns} rowKey={(s) => s.id} onRowClick={(s) => router.push(`/salons/${s.id}`)} />
+        <DataTable rows={filtered} columns={columns} rowKey={(s) => s.id} onRowClick={(s) => router.push(`/salons/${s.id}`)} onReset={() => { setStatus("all"); setType("all"); setCity("all"); setQ(""); }} />
       </Card>
 
       <ConfirmModal

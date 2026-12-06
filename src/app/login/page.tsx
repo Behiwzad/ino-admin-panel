@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useAnimationControls, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowLeft, CalendarCheck2, Eye, EyeOff, Lock, ShieldCheck, Sparkles, Star, TrendingUp, UserRound } from "lucide-react";
+import { ArrowLeft, CalendarCheck2, Eye, EyeOff, Lock, ShieldCheck, Sparkles, Star, TrendingUp, UserRound } from "@/components/icons";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer } from "recharts";

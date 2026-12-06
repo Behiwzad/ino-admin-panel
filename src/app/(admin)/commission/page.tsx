@@ -1,6 +1,6 @@
 "use client";
 
-import { Calculator, Check, Pencil, Save, Settings2, ShieldCheck } from "lucide-react";
+import { Calculator, Check, Pencil, Save, Settings2, ShieldCheck } from "@/components/icons";
 import { useMemo, useState } from "react";
 import { FeeBreakdown } from "@/components/fee-breakdown";
 import { Badge } from "@/components/ui/badge";

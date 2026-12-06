@@ -1,6 +1,6 @@
 "use client";
 
-import { Banknote, CheckCircle2, Clock, CreditCard, Send, XCircle } from "lucide-react";
+import { Banknote, CheckCircle2, Clock, CreditCard, Send, XCircle } from "@/components/icons";
 import { useMemo, useState } from "react";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -151,7 +151,7 @@ export default function PayoutsPage() {
             </Button>
           </div>
         )}
-        <DataTable rows={filtered} columns={columns} rowKey={(w) => w.id} />
+        <DataTable rows={filtered} columns={columns} rowKey={(w) => w.id} onReset={() => { setTab("all"); setQ(""); }} />
       </Card>
 
       <Modal

@@ -1,20 +1,18 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Eye, EyeOff, Flag, MessageSquareText, ShieldCheck, Star, Trash2 } from "lucide-react";
+import { Eye, EyeOff, Flag, MessageSquareText, ShieldCheck, Star, Trash2 } from "@/components/icons";
 import { useMemo, useState } from "react";
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { axisProps } from "@/components/charts";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
-import { ChartTooltip, PageHeader, SearchBox, StatCard } from "@/components/ui/kit";
+import { PageHeader, SearchBox, StatCard } from "@/components/ui/kit";
 import { Avatar, Empty, SalonLogo, Stars } from "@/components/ui/misc";
 import { Item, Stagger } from "@/components/ui/motion";
 import { ConfirmModal, useToast } from "@/components/ui/overlay";
 import { Segmented } from "@/components/ui/segmented";
 import { REVIEWS, NOW, expertById, salonById, type Review, type ReviewStatus } from "@/lib/data";
-import { ago, fa } from "@/lib/format";
+import { ago, fa, pct } from "@/lib/format";
 import { useList } from "@/lib/hooks";
 import { REVIEW_STATUS } from "@/lib/status";
 
@@ -61,17 +59,40 @@ export default function ReviewsPage() {
             <StatCard label="پنهان‌شده" value={rows.filter((r) => r.status === "hidden").length} icon={<EyeOff />} color="var(--ink-3)" />
           </Item>
         </Stagger>
-        <Card>
-          <CardHeader title="توزیع امتیازها" />
-          <div className="h-52 px-2 pb-2">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={dist} layout="vertical" margin={{ left: 8, right: 8 }}>
-                <XAxis type="number" reversed hide />
-                <YAxis type="category" dataKey="s" orientation="right" {...axisProps} width={60} />
-                <Tooltip content={<ChartTooltip />} cursor={{ fill: "var(--primary-50)" }} />
-                <Bar name="نظر" dataKey="n" fill="var(--caution)" radius={[6, 0, 0, 6]} barSize={14} />
-              </BarChart>
-            </ResponsiveContainer>
+        <Card className="flex flex-col">
+          <CardHeader title="توزیع امتیازها" subtitle={`${fa(rows.length)} نظر ثبت‌شده`} />
+          <div className="flex flex-1 items-center gap-5 p-5">
+            <div className="flex w-28 shrink-0 flex-col items-center gap-1.5 rounded-2xl bg-caution-soft px-3 py-4 text-center ring-1 ring-inset ring-caution/20">
+              <p className="text-4xl font-black leading-none text-ink">{new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 }).format(avg)}</p>
+              <Stars value={avg} size={13} />
+              <p className="text-[11px] text-ink-3">از ۵ امتیاز</p>
+            </div>
+            <ul className="min-w-0 flex-1 space-y-2.5">
+              {dist.map((d, i) => {
+                const share = rows.length ? (d.n / rows.length) * 100 : 0;
+                const color = ["var(--success)", "#7ccf00", "var(--caution)", "var(--warning)", "var(--error)"][i];
+                return (
+                  <li key={d.s} className="flex items-center gap-2.5 text-xs">
+                    <span className="flex w-7 shrink-0 items-center gap-0.5 font-bold text-ink">
+                      {fa(5 - i)}
+                      <Star className="size-3 fill-caution text-caution" />
+                    </span>
+                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
+                      <motion.span
+                        className="block h-full rounded-full"
+                        style={{ background: color }}
+                        initial={{ width: 0 }}
+                        animate={{ width: `${share}%` }}
+                        transition={{ duration: 0.9, delay: 0.1 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    </span>
+                    <span className="w-14 shrink-0 text-left text-ink-2">
+                      <b className="text-ink">{fa(d.n)}</b> · {pct(share, 0)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </Card>
       </div>
@@ -92,7 +113,13 @@ export default function ReviewsPage() {
 
       {filtered.length === 0 ? (
         <Card>
-          <Empty title="همه گزارش‌ها بررسی شده‌اند" desc="گزارش جدیدی برای رسیدگی وجود ندارد." icon={<ShieldCheck />} />
+          {q ? (
+            <Empty variant="search" title="نظری پیدا نشد" desc="با این عبارت نظری پیدا نکردیم. عبارت دیگری را امتحان کنید." action={<Button size="sm" onClick={() => setQ("")}>پاک کردن جست‌وجو</Button>} />
+          ) : tab === "reported" ? (
+            <Empty variant="done" title="همه گزارش‌ها بررسی شده‌اند" desc="گزارش جدیدی برای رسیدگی وجود ندارد. وقتی کاربری نظری را گزارش کند، اینجا می‌بینید." action={<Button size="sm" onClick={() => setTab("all")}>مشاهده همه نظرات</Button>} />
+          ) : (
+            <Empty title="نظری در این بخش نیست" desc="در این دسته فعلاً نظری ثبت نشده است." action={<Button size="sm" onClick={() => setTab("all")}>مشاهده همه نظرات</Button>} />
+          )}
         </Card>
       ) : (
         <div className="grid gap-3 lg:grid-cols-2">

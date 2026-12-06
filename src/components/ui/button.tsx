@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "ghost" | "soft" | "danger" | "success" | "dark";
@@ -28,6 +28,17 @@ const sizes: Record<Size, string> = {
   "icon-sm": "size-8 justify-center",
 };
 
+export function buttonClass({ variant = "secondary", size = "md", className }: { variant?: Variant; size?: Size; className?: string } = {}) {
+  return cn(
+    "inline-flex shrink-0 select-none items-center justify-center text-center whitespace-nowrap rounded-full font-semibold transition-all duration-200 outline-none",
+    "focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+    "disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+    variants[variant],
+    sizes[size],
+    className,
+  );
+}
+
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant;
   size?: Size;
@@ -42,14 +53,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <button
       ref={ref}
       disabled={disabled || loading}
-      className={cn(
-        "inline-flex shrink-0 select-none items-center whitespace-nowrap rounded-full font-semibold transition-all duration-200 outline-none",
-        "focus-visible:ring-2 focus-visible:ring-primary-300 focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
-        "disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
-        variants[variant],
-        sizes[size],
-        className,
-      )}
+      className={buttonClass({ variant, size, className })}
       {...rest}
     >
       {loading && <Loader2 className="size-4 animate-spin" />}

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Headset, Paperclip, SendHorizontal, Store, UserRound } from "lucide-react";
+import { Headset, Paperclip, SendHorizontal, Store, UserRound } from "@/components/icons";
 import { useMemo, useRef, useState } from "react";
 import { Badge, StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -68,7 +68,12 @@ export default function SupportPage() {
             <SearchBox value={q} onChange={setQ} placeholder="موضوع، کاربر یا شماره تیکت" />
           </div>
           <div className="flex-1 overflow-y-auto p-2">
-            {!filtered.length && <Empty title="تیکتی نیست" />}
+            {!filtered.length &&
+              (q ? (
+                <Empty compact variant="search" title="تیکتی پیدا نشد" desc="با این عبارت تیکتی نداریم." action={<Button size="sm" onClick={() => setQ("")}>پاک کردن جست‌وجو</Button>} />
+              ) : (
+                <Empty compact variant="done" title="تیکتی در این وضعیت نیست" desc="همه‌چیز مرتب است؛ تیکتی برای پیگیری نمانده." action={tab !== "all" ? <Button size="sm" onClick={() => setTab("all")}>همه تیکت‌ها</Button> : undefined} />
+              ))}
             {filtered.map((t) => (
               <button key={t.id} onClick={() => setSel(t.id)} className={cn("relative flex w-full gap-3 rounded-xl p-3 text-right transition-colors", sel === t.id ? "bg-primary-50" : "hover:bg-surface-2")}>
                 {sel === t.id && <motion.span layoutId="tk-sel" className="absolute inset-y-3 right-0 w-1 rounded-full bg-primary-500" />}
@@ -173,7 +178,7 @@ export default function SupportPage() {
             </motion.div>
           ) : (
             <Card>
-              <Empty title="یک تیکت را انتخاب کنید" icon={<Headset />} />
+              <Empty variant="chat" title="یک تیکت را انتخاب کنید" desc="گفت‌وگو و جزئیات تیکت انتخاب‌شده اینجا نمایش داده می‌شود." />
             </Card>
           )}
         </AnimatePresence>

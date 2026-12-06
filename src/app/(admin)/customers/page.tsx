@@ -1,6 +1,6 @@
 "use client";
 
-import { Apple, Ban, Globe, Lock, Smartphone, Unlock, UserPlus, Users, Wallet } from "lucide-react";
+import { Apple, Ban, Globe, Lock, Smartphone, Unlock, UserPlus, Users, Wallet } from "@/components/icons";
 import { useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 import { Badge, StatusBadge } from "@/components/ui/badge";
@@ -128,7 +128,7 @@ export default function CustomersPage() {
           />
           <SearchBox value={q} onChange={setQ} placeholder="نام، موبایل یا کد مشتری" className="w-full sm:mr-auto sm:w-72" />
         </div>
-        <DataTable rows={filtered} columns={columns} rowKey={(c) => c.id} onRowClick={setSel} />
+        <DataTable rows={filtered} columns={columns} rowKey={(c) => c.id} onRowClick={setSel} onReset={() => { setTab("all"); setQ(""); }} />
       </Card>
 
       <Drawer

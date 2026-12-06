@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Search, TrendingDown, TrendingUp } from "lucide-react";
+import { Search, TrendingDown, TrendingUp } from "@/components/icons";
 import { Area, AreaChart, ResponsiveContainer } from "recharts";
 import { useId } from "react";
 import { cn } from "@/lib/cn";
@@ -153,11 +153,11 @@ export function StatCard({
 
 export function MiniStat({ label, value, tone }: { label: string; value: React.ReactNode; tone?: "success" | "error" | "primary" }) {
   return (
-    <div className="rounded-lg bg-surface-2 px-3 py-2.5 ring-1 ring-inset ring-line">
+    <div className="rounded-xl bg-surface px-3.5 py-3 shadow-ring">
       <p className="text-[11px] text-ink-3">{label}</p>
       <p
         className={cn(
-          "mt-0.5 text-sm font-bold",
+          "mt-1 text-base font-black",
           tone === "success" ? "text-success-ink" : tone === "error" ? "text-error-ink" : tone === "primary" ? "text-primary-500" : "text-ink",
         )}
       >

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Inbox } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 export function Switch({ checked, onChange, disabled }: { checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
@@ -78,21 +77,7 @@ export function SalonLogo({ name, hue, size = 40 }: { name: string; hue: number;
   );
 }
 
-export function Empty({ title, desc, icon, action }: { title: string; desc?: string; icon?: React.ReactNode; action?: React.ReactNode }) {
-  return (
-    <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-      <div className="relative mb-4">
-        <div className="absolute inset-0 scale-150 rounded-full bg-primary-100 blur-2xl" />
-        <div className="relative grid size-14 place-items-center rounded-2xl bg-surface text-primary-500 shadow-ring [&>svg]:size-6">
-          {icon ?? <Inbox />}
-        </div>
-      </div>
-      <p className="text-base font-bold text-ink">{title}</p>
-      {desc && <p className="mt-1 max-w-sm text-sm text-ink-3">{desc}</p>}
-      {action && <div className="mt-4">{action}</div>}
-    </div>
-  );
-}
+export { Empty, EmptyIllustration } from "./empty";
 
 export function Progress({ value, tone = "primary", className }: { value: number; tone?: "primary" | "success" | "error" | "warning"; className?: string }) {
   const color = { primary: "bg-primary-500", success: "bg-success", error: "bg-error", warning: "bg-warning" }[tone];

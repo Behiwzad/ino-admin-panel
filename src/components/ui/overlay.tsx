@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { useMounted } from "@/lib/hooks";
 import { createPortal } from "react-dom";
-import { CheckCircle2, Info, TriangleAlert, X, XCircle } from "lucide-react";
+import { CheckCircle2, Info, TriangleAlert, X, XCircle } from "@/components/icons";
 import { cn } from "@/lib/cn";
 import { Button } from "./button";
 

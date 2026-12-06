@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDownUp, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowDownUp, ChevronLeft, ChevronRight } from "@/components/icons";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { fa } from "@/lib/format";
 import { Empty } from "./misc";
+import { Button } from "./button";
 
 export type Column<T> = {
   key: string;
@@ -24,6 +25,7 @@ export function DataTable<T>({
   pageSize = 10,
   empty,
   dense,
+  onReset,
 }: {
   rows: T[];
   columns: Column<T>[];
@@ -32,6 +34,8 @@ export function DataTable<T>({
   pageSize?: number;
   empty?: React.ReactNode;
   dense?: boolean;
+  /** shows a "clear filters" action in the default empty state */
+  onReset?: () => void;
 }) {
   const [sort, setSort] = useState<{ key: string; dir: 1 | -1 } | null>(null);
   const [page, setPage] = useState(0);
@@ -51,7 +55,25 @@ export function DataTable<T>({
   const p = Math.min(page, pages - 1);
   const view = sorted.slice(p * pageSize, p * pageSize + pageSize);
 
-  if (!rows.length) return <>{empty ?? <Empty title="موردی پیدا نشد" desc="فیلترها را تغییر دهید یا عبارت دیگری جست‌وجو کنید." />}</>;
+  if (!rows.length)
+    return (
+      <>
+        {empty ?? (
+          <Empty
+            variant="search"
+            title="موردی پیدا نشد"
+            desc="با این فیلترها نتیجه‌ای نداریم. فیلترها را تغییر دهید یا عبارت دیگری جست‌وجو کنید."
+            action={
+              onReset && (
+                <Button size="sm" onClick={onReset}>
+                  پاک کردن فیلترها
+                </Button>
+              )
+            }
+          />
+        )}
+      </>
+    );
 
   return (
     <div>

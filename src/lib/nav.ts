@@ -15,11 +15,11 @@ import {
   Store,
   Users,
   Wallet,
-  type LucideIcon,
-} from "lucide-react";
+  type IconType,
+} from "@/components/icons";
 import { REQUESTS, REVIEWS, TICKETS, WITHDRAWALS } from "./data";
 
-export type NavItem = { href: string; label: string; icon: LucideIcon; badge?: number; desc?: string };
+export type NavItem = { href: string; label: string; icon: IconType; badge?: number; desc?: string };
 export type NavGroup = { title: string; items: NavItem[] };
 
 export const NAV: NavGroup[] = [
