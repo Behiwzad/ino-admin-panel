@@ -92,7 +92,7 @@ export default function SalonsPage() {
               {s.status === "active" ? <Ban className="size-4 text-error" /> : <CheckCircle2 className="size-4 text-success" />}
             </Button>
           )}
-          <Button size="icon-sm" variant="ghost" onClick={() => router.push(`/salons/${s.id}`)}>
+          <Button size="icon-sm" variant="ghost" onClick={() => router.push(`/hq-1405/salons/${s.id}`)}>
             <MoreHorizontal className="size-4" />
           </Button>
         </div>
@@ -159,7 +159,7 @@ export default function SalonsPage() {
             <SearchBox value={q} onChange={setQ} placeholder="نام، مالک یا کد سالن" className="w-full sm:w-60" />
           </div>
         </div>
-        <DataTable rows={filtered} columns={columns} rowKey={(s) => s.id} onRowClick={(s) => router.push(`/salons/${s.id}`)} onReset={() => { setStatus("all"); setType("all"); setCity("all"); setQ(""); }} />
+        <DataTable rows={filtered} columns={columns} rowKey={(s) => s.id} onRowClick={(s) => router.push(`/hq-1405/salons/${s.id}`)} onReset={() => { setStatus("all"); setType("all"); setCity("all"); setQ(""); }} />
       </Card>
 
       <ConfirmModal

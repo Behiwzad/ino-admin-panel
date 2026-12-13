@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { ADMIN_BASE } from "@/lib/routes";
 import { buttonClass, Button } from "@/components/ui/button";
 import { EmptyIllustration, type EmptyVariant } from "@/components/ui/empty";
 import { InoMark } from "@/components/ui/kit";
@@ -24,10 +25,13 @@ export function StatusScreen({
   digest?: string;
 }) {
   const router = useRouter();
+  const inAdmin = (usePathname() ?? "").startsWith(ADMIN_BASE);
+  const home = inAdmin ? `${ADMIN_BASE}/dashboard` : "/";
+  const homeLabel = inAdmin ? "بازگشت به داشبورد" : "بازگشت به صفحه اصلی";
   return (
     <main className="relative grid min-h-dvh place-items-center overflow-hidden bg-surface-2 px-6 py-16">
       <div className="absolute inset-x-0 top-0 flex h-[72px] items-center justify-center border-b border-line bg-surface">
-        <Link href="/dashboard" aria-label="اینو">
+        <Link href={home} aria-label="اینو">
           <InoMark size={36} />
         </Link>
       </div>
@@ -47,13 +51,13 @@ export function StatusScreen({
               تلاش دوباره
             </Button>
           ) : (
-            <Link href="/dashboard" className={buttonClass({ variant: "primary", className: "sm:min-w-36" })}>
-              بازگشت به داشبورد
+            <Link href={home} className={buttonClass({ variant: "primary", className: "sm:min-w-36" })}>
+              {homeLabel}
             </Link>
           )}
           {onRetry ? (
-            <Link href="/dashboard" className={buttonClass({ className: "sm:min-w-36" })}>
-              بازگشت به داشبورد
+            <Link href={home} className={buttonClass({ className: "sm:min-w-36" })}>
+              {homeLabel}
             </Link>
           ) : (
             <Button onClick={() => router.back()} className="sm:min-w-36">

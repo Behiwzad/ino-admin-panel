@@ -106,6 +106,18 @@ import {
   ViewIcon,
   ViewOffSlashIcon,
   Wallet01Icon,
+  InstagramIcon,
+  TelegramIcon,
+  Linkedin01Icon,
+  Image01Icon,
+  QuoteDownIcon,
+  Navigation03Icon,
+  RepeatIcon,
+  Rocket01Icon,
+  HairDryerIcon,
+  Mail01Icon,
+  Building03Icon,
+  UserLove01Icon,
 } from "@hugeicons/core-free-icons";
 
 type IconSvg = Parameters<typeof HugeiconsIcon>[0]["icon"];
@@ -223,3 +235,15 @@ export const Wallet = make(Wallet01Icon, "Wallet");
 export const X = make(Cancel01Icon, "X");
 export const XCircle = make(CancelCircleIcon, "XCircle");
 export const Zap = make(FlashIcon, "Zap");
+export const Instagram = make(InstagramIcon, "Instagram");
+export const Telegram = make(TelegramIcon, "Telegram");
+export const Linkedin = make(Linkedin01Icon, "Linkedin");
+export const ImageIcon = make(Image01Icon, "ImageIcon");
+export const Quote = make(QuoteDownIcon, "Quote");
+export const Navigation = make(Navigation03Icon, "Navigation");
+export const Repeat = make(RepeatIcon, "Repeat");
+export const Rocket = make(Rocket01Icon, "Rocket");
+export const HairDryer = make(HairDryerIcon, "HairDryer");
+export const Mail = make(Mail01Icon, "Mail");
+export const Building = make(Building03Icon, "Building");
+export const UserLove = make(UserLove01Icon, "UserLove");

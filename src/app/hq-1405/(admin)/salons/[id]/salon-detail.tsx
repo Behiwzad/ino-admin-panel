@@ -53,12 +53,12 @@ export function SalonDetail({ id }: { id: string }) {
     [salon],
   );
 
-  if (!salon) return <Empty variant="404" title="سالن پیدا نشد" desc="این سالن وجود ندارد یا حذف شده است. شناسه را بررسی کنید یا از فهرست سالن‌ها دوباره انتخاب کنید." action={<Link href="/salons" className={buttonClass({ variant: "primary", size: "sm" })}>بازگشت به سالن‌ها</Link>} />;
+  if (!salon) return <Empty variant="404" title="سالن پیدا نشد" desc="این سالن وجود ندارد یا حذف شده است. شناسه را بررسی کنید یا از فهرست سالن‌ها دوباره انتخاب کنید." action={<Link href="/hq-1405/salons" className={buttonClass({ variant: "primary", size: "sm" })}>بازگشت به سالن‌ها</Link>} />;
   const type = typeById(salon.typeId);
 
   return (
     <div>
-      <Link href="/salons" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-primary-500">
+      <Link href="/hq-1405/salons" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-primary-500">
         <ArrowRight className="size-4" /> همه سالن‌ها
       </Link>
 

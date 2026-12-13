@@ -46,7 +46,7 @@ export default function LoginPage() {
   const orbY = useTransform(sy, (v) => v * 40);
 
   useEffect(() => {
-    if (getSession()) router.replace("/dashboard");
+    if (getSession()) router.replace("/hq-1405/dashboard");
   }, [router]);
 
   useEffect(() => {
@@ -71,7 +71,7 @@ export default function LoginPage() {
         shake();
         return;
       }
-      router.replace("/dashboard");
+      router.replace("/hq-1405/dashboard");
     }, 900);
   };
 

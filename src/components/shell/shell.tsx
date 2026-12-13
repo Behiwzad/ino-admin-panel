@@ -198,13 +198,13 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
     if (!s) return pages;
     const salons = SALONS.filter((x) => salonLabel(x).includes(s) || x.id.includes(s.toUpperCase()))
       .slice(0, 5)
-      .map((x) => ({ group: "سالن‌ها", label: salonLabel(x), sub: `${x.city} · ${x.id}`, href: `/salons/${x.id}`, icon: undefined }));
+      .map((x) => ({ group: "سالن‌ها", label: salonLabel(x), sub: `${x.city} · ${x.id}`, href: `/hq-1405/salons/${x.id}`, icon: undefined }));
     const customers = CUSTOMERS.filter((c) => c.name.includes(s) || c.phone.includes(s))
       .slice(0, 4)
-      .map((c) => ({ group: "مشتریان", label: c.name, sub: c.id, href: `/customers?q=${encodeURIComponent(c.name)}`, icon: undefined }));
+      .map((c) => ({ group: "مشتریان", label: c.name, sub: c.id, href: `/hq-1405/customers?q=${encodeURIComponent(c.name)}`, icon: undefined }));
     const bookings = BOOKINGS.filter((b) => b.id.includes(s.toUpperCase()))
       .slice(0, 4)
-      .map((b) => ({ group: "رزروها", label: b.id, sub: customerById(b.customerId)?.name, href: `/bookings?q=${b.id}`, icon: undefined }));
+      .map((b) => ({ group: "رزروها", label: b.id, sub: customerById(b.customerId)?.name, href: `/hq-1405/bookings?q=${b.id}`, icon: undefined }));
     return [...pages, ...salons, ...customers, ...bookings];
   }, [q]);
 
@@ -393,13 +393,13 @@ function Topbar({ onMenu, onSearch, session }: { onMenu: () => void; onSearch: (
               </div>
             </div>
             <div className="p-2">
-              <Link href="/settings" onClick={() => setUser(false)} className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm hover:bg-surface-2">
+              <Link href="/hq-1405/settings" onClick={() => setUser(false)} className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm hover:bg-surface-2">
                 <UserRound className="size-4 text-ink-2" /> حساب و تنظیمات
               </Link>
               <button
                 onClick={() => {
                   signOut();
-                  router.replace("/login");
+                  router.replace("/hq-1405/login");
                 }}
                 className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-error hover:bg-error-soft"
               >
@@ -433,7 +433,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [palette, setPalette] = useState(false);
 
   useEffect(() => {
-    if (raw === null) router.replace("/login");
+    if (raw === null) router.replace("/hq-1405/login");
   }, [raw, router]);
 
   useEffect(() => {

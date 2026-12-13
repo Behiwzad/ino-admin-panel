@@ -128,10 +128,10 @@ export default function DashboardPage() {
   const prevBasket = prev.gmv / prev.bookings;
 
   const attention = [
-    { label: "درخواست سالن در انتظار بررسی", n: REQUESTS.filter((r) => r.status === "in_review").length, href: "/requests", icon: FileCheck2, tone: "text-info bg-info-soft" },
-    { label: "درخواست برداشت در صف پرداخت", n: WITHDRAWALS.filter((w) => w.status === "requested").length, href: "/payouts", icon: Wallet, tone: "text-warning bg-warning-soft" },
-    { label: "نظر گزارش‌شده", n: REVIEWS.filter((r) => r.status === "reported").length, href: "/reviews", icon: MessageSquareWarning, tone: "text-error bg-error-soft" },
-    { label: "تیکت باز پشتیبانی", n: TICKETS.filter((t) => t.status === "open").length, href: "/support", icon: Headset, tone: "text-primary-500 bg-primary-50" },
+    { label: "درخواست سالن در انتظار بررسی", n: REQUESTS.filter((r) => r.status === "in_review").length, href: "/hq-1405/requests", icon: FileCheck2, tone: "text-info bg-info-soft" },
+    { label: "درخواست برداشت در صف پرداخت", n: WITHDRAWALS.filter((w) => w.status === "requested").length, href: "/hq-1405/payouts", icon: Wallet, tone: "text-warning bg-warning-soft" },
+    { label: "نظر گزارش‌شده", n: REVIEWS.filter((r) => r.status === "reported").length, href: "/hq-1405/reviews", icon: MessageSquareWarning, tone: "text-error bg-error-soft" },
+    { label: "تیکت باز پشتیبانی", n: TICKETS.filter((t) => t.status === "open").length, href: "/hq-1405/support", icon: Headset, tone: "text-primary-500 bg-primary-50" },
   ];
 
   const upcomingToday = BOOKINGS.filter((b) => b.status === "reserved" && b.at > NOW && b.at - NOW < 86400000).length;
@@ -384,14 +384,14 @@ export default function DashboardPage() {
             title="سالن‌های برتر"
             subtitle="بر اساس GMV در ۳۰ روز اخیر"
             action={
-              <Link href="/salons" className="text-sm font-semibold text-primary-500 hover:underline">
+              <Link href="/hq-1405/salons" className="text-sm font-semibold text-primary-500 hover:underline">
                 همه
               </Link>
             }
           />
           <div className="divide-y divide-line">
             {topSalons.map((s, i) => (
-              <Link key={s.id} href={`/salons/${s.id}`} className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-surface-2">
+              <Link key={s.id} href={`/hq-1405/salons/${s.id}`} className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-surface-2">
                 <span className="w-4 text-center text-sm font-black text-ink-3">{fa(i + 1)}</span>
                 <SalonLogo name={s.name} hue={s.hue} size={38} />
                 <div className="min-w-0 flex-1">
@@ -477,7 +477,7 @@ export default function DashboardPage() {
         <CardHeader
           title="آخرین رزروها"
           action={
-            <Link href="/bookings" className="text-sm font-semibold text-primary-500 hover:underline">
+            <Link href="/hq-1405/bookings" className="text-sm font-semibold text-primary-500 hover:underline">
               همه رزروها
             </Link>
           }

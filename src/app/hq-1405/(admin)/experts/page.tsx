@@ -128,7 +128,7 @@ export default function ExpertsPage() {
               <Button variant="secondary" className="flex-1 text-error" onClick={() => setDeact(true)}>
                 <UserX className="size-4" /> {sel.status === "inactive" ? "فعال‌سازی حساب" : "غیرفعال‌سازی حساب"}
               </Button>
-              <Link href={`/salons/${sel.salonId}`} className="flex-1">
+              <Link href={`/hq-1405/salons/${sel.salonId}`} className="flex-1">
                 <Button variant="primary" className="w-full justify-center">
                   مشاهده سالن
                 </Button>

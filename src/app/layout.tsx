@@ -16,8 +16,8 @@ const yekan = localFont({
 const vazir = Vazirmatn({ variable: "--font-vazir", subsets: ["arabic", "latin"], display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  title: { default: "پنل مدیریت اینو", template: "%s · پنل مدیریت اینو" },
-  description: "پنل مدیریت پلتفرم رزرو آنلاین سالن‌های زیبایی اینو",
+  title: { default: "اینو", template: "%s · اینو" },
+  description: "اینو، پلتفرم رزرو آنلاین نوبت سالن‌های زیبایی",
   icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/ino-icon.svg` },
 };
 
