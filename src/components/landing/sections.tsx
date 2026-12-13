@@ -72,7 +72,7 @@ export function Stats() {
             </h3>
             <p className="mt-3 max-w-sm text-sm leading-7 text-white/60">هر روز هزاران نفر با اینو نوبت می‌گیرن و صدها سالن تقویمشون رو با اینو مدیریت می‌کنن.</p>
           </div>
-          <span className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#e4ff6b] px-3 py-1.5 text-xs font-bold text-ink">
+          <span className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#e4ff6b] px-3 py-1.5 text-xs font-bold text-[#171717]">
             <TrendingUp className="size-4" /> رشد ۳ برابری در سال گذشته
           </span>
         </Reveal>
@@ -598,7 +598,7 @@ export function Business() {
             <ul className="mt-8 space-y-3">
               {BUSINESS_POINTS.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-[15px] leading-7 text-white/80">
-                  <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-[#e4ff6b] text-ink">
+                  <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-[#e4ff6b] text-[#171717]">
                     <Check className="size-3.5" strokeWidth={2.5} />
                   </span>
                   {p}
@@ -606,7 +606,7 @@ export function Business() {
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#download" className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-base font-bold text-ink transition-all hover:bg-white/90 active:scale-[0.98]">
+              <a href="#download" className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-base font-bold text-[#171717] transition-all hover:bg-white/90 active:scale-[0.98]">
                 ثبت رایگان سالن
                 <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
               </a>
