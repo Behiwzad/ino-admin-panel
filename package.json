@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/seo-files.mjs && next build",
     "start": "next start",
     "lint": "eslint",
-    "build:pages": "next build && node scripts/flatten-segments.mjs out"
+    "build:pages": "node scripts/seo-files.mjs && next build && node scripts/flatten-segments.mjs out"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.4.0",

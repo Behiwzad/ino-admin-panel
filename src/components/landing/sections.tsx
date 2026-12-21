@@ -9,8 +9,6 @@ import {
   Check,
   Clock,
   Headset,
-  Instagram,
-  Linkedin,
   Mail,
   MapPin,
   Phone as PhoneIcon,
@@ -20,15 +18,15 @@ import {
   ShieldCheck,
   Sparkles,
   Star,
-  Telegram,
   TrendingUp,
   Wallet,
 } from "@/components/icons";
 import { buttonClass } from "@/components/ui/button";
 import { Avatar } from "@/components/ui/misc";
 import { cn } from "@/lib/cn";
-import { ALL_TYPES, BUSINESS_POINTS, CATEGORIES, FAQ, FOOTER, STATS, STEPS, TESTIMONIALS } from "./content";
-import { Logo, StoreButtons } from "./hero";
+import { ALL_TYPES, BUSINESS_POINTS, CATEGORIES, FAQ, STATS, STEPS, TESTIMONIALS } from "./content";
+import { StoreButtons } from "./hero";
+import { COMPANY } from "./legal-content";
 import { Counter, EASE, Eyebrow, ImageSlot, Marquee, Phone, Reveal, SectionTitle } from "./primitives";
 
 const SALON_NAMES = ["سالن رز", "باربرشاپ مدرن", "ناخن‌کده لیلی", "کلینیک پوست آوا", "اسپا آرامش", "سالن مو نیلوفر", "استودیو میکاپ ماهور", "آرایشگاه آقایان پارسا"];
@@ -743,11 +741,13 @@ export function Faq() {
           <h3 className="mt-5 text-xl font-black text-ink">هنوز سوال داری؟</h3>
           <p className="mt-2 text-sm leading-7 text-ink-2">تیم پشتیبانی اینو هر روز هفته آماده‌ی پاسخ‌گوییه.</p>
           <div className="mt-6 space-y-2 text-sm">
-            <a href={`tel:${FOOTER.contact.phone}`} className="flex items-center gap-2 rounded-xl bg-surface p-3 font-semibold text-ink shadow-ring">
-              <PhoneIcon className="size-4 text-primary-500" /> {FOOTER.contact.phone}
+            {COMPANY.phone && (
+              <a href={`tel:${COMPANY.phone}`} className="flex items-center gap-2 rounded-xl bg-surface p-3 font-semibold text-ink shadow-ring">
+              <PhoneIcon className="size-4 text-primary-500" /> {COMPANY.phone}
             </a>
-            <a href={`mailto:${FOOTER.contact.email}`} className="flex items-center gap-2 rounded-xl bg-surface p-3 font-semibold text-ink shadow-ring" dir="ltr">
-              <Mail className="size-4 text-primary-500" /> {FOOTER.contact.email}
+            )}
+            <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-2 rounded-xl bg-surface p-3 font-semibold text-ink shadow-ring" dir="ltr">
+              <Mail className="size-4 text-primary-500" /> {COMPANY.email}
             </a>
           </div>
         </Reveal>
@@ -782,47 +782,5 @@ export function DownloadCta() {
         </div>
       </Reveal>
     </section>
-  );
-}
-
-/* ── Footer ── */
-export function Footer() {
-  return (
-    <footer className="relative overflow-hidden border-t border-line bg-surface pt-16">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-        <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-7 text-ink-2">اینو، پلتفرم رزرو آنلاین نوبت سالن‌های زیبایی، آرایشگاه‌ها و مراکز مراقبت پوست در سراسر ایران.</p>
-          <div className="mt-5 flex gap-2">
-            {[Instagram, Telegram, Linkedin].map((I, i) => (
-              <a key={i} href="#top" aria-label={["اینستاگرام", "تلگرام", "لینکدین"][i]} className="grid size-10 place-items-center rounded-full bg-surface-2 text-ink-2 transition-colors hover:bg-primary-50 hover:text-primary-500">
-                <I className="size-5" />
-              </a>
-            ))}
-          </div>
-        </div>
-        {FOOTER.columns.map((c) => (
-          <div key={c.title}>
-            <p className="text-sm font-black text-ink">{c.title}</p>
-            <ul className="mt-4 space-y-3">
-              {c.links.map((l) => (
-                <li key={l}>
-                  <a href="#top" className="text-sm text-ink-2 transition-colors hover:text-primary-500">
-                    {l}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <div className="mx-auto mt-14 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-line px-5 py-6 text-xs text-ink-3 md:flex-row">
-        <span>© ۱۴۰۵ اینو. تمام حقوق محفوظ است.</span>
-        <span>ساخته‌شده با ♥ برای زیبایی شما</span>
-      </div>
-      <div aria-hidden className="pointer-events-none select-none overflow-hidden">
-        <p className="footer-word -mb-[0.28em] text-center font-black leading-none">اینو</p>
-      </div>
-    </footer>
   );
 }

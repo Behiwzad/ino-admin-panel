@@ -1,8 +1,10 @@
 "use client";
 
-import { Hero, Nav } from "./hero";
+import { Footer } from "./footer";
+import { Hero } from "./hero";
+import { Nav } from "./nav";
 import { useSmoothAnchors } from "./scroll";
-import { Business, Categories, DownloadCta, Faq, Features, Footer, HowItWorks, Stats, Testimonials, TrustStrip } from "./sections";
+import { Business, Categories, DownloadCta, Faq, Features, HowItWorks, Stats, Testimonials, TrustStrip } from "./sections";
 
 export function Landing() {
   useSmoothAnchors();
@@ -21,7 +23,7 @@ export function Landing() {
         <Faq />
         <DownloadCta />
       </main>
-      <Footer />
+      <Footer home />
     </div>
   );
 }
