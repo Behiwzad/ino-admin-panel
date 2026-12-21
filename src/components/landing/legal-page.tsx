@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Mail, Phone } from "@/components/icons";
+import { ChevronDown, Mail, Phone } from "@/components/icons";
 import { cn } from "@/lib/cn";
 import { Footer } from "./footer";
-import { COMPANY, LEGAL_NAV, type LegalDoc } from "./legal-content";
+import { COMPANY, LEGAL_NAV, type Block, type LegalDoc } from "./legal-content";
 import { Nav } from "./nav";
 
 function ContactCard() {
@@ -31,6 +31,25 @@ function ContactCard() {
         </p>
       ))}
     </div>
+  );
+}
+
+/* Documents with more sections than this show them as collapsible clauses */
+const MAX_OPEN = 5;
+
+function Body({ blocks }: { blocks: Block[] }) {
+  return blocks.map((b, i) =>
+    typeof b === "string" ? (
+      <p key={i} className="mt-3 text-[15px] leading-8 text-ink-2 first:mt-0">
+        {b}
+      </p>
+    ) : (
+      <ul key={i} className="mt-3 list-disc space-y-2 ps-5 text-[15px] leading-8 text-ink-2 marker:text-primary-400 first:mt-0">
+        {b.list.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+    ),
   );
 }
 
@@ -74,24 +93,29 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               </ul>
             </div>
           )}
-          {doc.sections.map((s) => (
-            <section key={s.id} id={s.id} className="mt-10 scroll-mt-28">
-              <h2 className="text-xl font-black leading-9">{s.title}</h2>
-              {s.body.map((b, i) =>
-                typeof b === "string" ? (
-                  <p key={i} className="mt-3 text-[15px] leading-8 text-ink-2">
-                    {b}
-                  </p>
-                ) : (
-                  <ul key={i} className="mt-3 list-disc space-y-2 ps-5 text-[15px] leading-8 text-ink-2 marker:text-primary-400">
-                    {b.list.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                ),
-              )}
-            </section>
-          ))}
+          {doc.sections.length > MAX_OPEN ? (
+            // long documents: one clause open at a time, which keeps the page short and easy to scan
+            <div className="mt-8 divide-y divide-line border-y border-line">
+              {doc.sections.map((s, i) => (
+                <details key={s.id} id={s.id} name="clause" open={i === 0} className="group scroll-mt-28">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 transition-colors hover:text-primary-500 [&::-webkit-details-marker]:hidden">
+                    <h2 className="text-base font-bold leading-7">{s.title}</h2>
+                    <ChevronDown className="size-5 shrink-0 text-ink-2 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <div className="pb-6">
+                    <Body blocks={s.body} />
+                  </div>
+                </details>
+              ))}
+            </div>
+          ) : (
+            doc.sections.map((s) => (
+              <section key={s.id} id={s.id} className="mt-10 scroll-mt-28">
+                <h2 className="mb-3 text-xl font-black leading-9">{s.title}</h2>
+                <Body blocks={s.body} />
+              </section>
+            ))
+          )}
         </article>
       </main>
       <div className="mt-auto">
