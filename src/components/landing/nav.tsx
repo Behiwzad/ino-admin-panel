@@ -58,7 +58,8 @@ function AboutMenu({ current }: { current?: string }) {
       onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
     >
-      {current && <ActivePill />}
+      {/* plain pill: a shared layout animation would fly across the page when the route and scroll position change */}
+      {current && <span className="absolute inset-0 rounded-full bg-primary-50 ring-1 ring-primary-100" />}
       <button
         ref={button}
         type="button"
@@ -122,7 +123,8 @@ export function Nav({ current }: { current?: string }) {
   const close = () => setOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    // layoutRoot: the header is fixed, so its layout animations must ignore page scroll
+    <motion.header layoutRoot className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
       <motion.nav
         aria-label="منوی اصلی"
         initial={home ? { y: -30, opacity: 0 } : false}
@@ -210,6 +212,6 @@ export function Nav({ current }: { current?: string }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

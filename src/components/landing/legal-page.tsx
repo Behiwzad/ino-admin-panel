@@ -36,11 +36,11 @@ function ContactCard() {
 
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
-    <div className="min-h-dvh bg-surface text-ink">
+    <div className="legal-root relative flex min-h-dvh flex-col overflow-clip bg-surface text-ink">
       <Nav current={`/${doc.slug}`} />
 
-      <main className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-28 lg:grid-cols-[220px_1fr] lg:pt-36">
-        <nav aria-label="صفحه‌های اطلاعات" className="lg:sticky lg:top-28 lg:self-start">
+      <main className="mx-auto flex w-full max-w-6xl flex-none flex-col gap-10 px-5 pb-16 pt-28 lg:flex-row lg:pt-36">
+        <nav aria-label="صفحه‌های اطلاعات" className="lg:sticky lg:top-28 lg:w-[220px] lg:shrink-0 lg:self-start">
           <ul className="flex flex-wrap gap-1.5 lg:flex-col">
             {LEGAL_NAV.map((l) => {
               const on = l.href === `/${doc.slug}`;
@@ -59,7 +59,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           </ul>
         </nav>
 
-        <article className="min-w-0 max-w-3xl">
+        <article className="min-w-0 max-w-3xl flex-1">
           <h1 className="text-balance text-3xl font-black leading-[1.4] md:text-4xl md:leading-[1.4]">{doc.title}</h1>
           {doc.updated && <p className="mt-2 text-sm text-ink-2">آخرین به‌روزرسانی: {doc.updated}</p>}
           <p className="mt-5 text-base leading-8 text-ink-2">{doc.intro}</p>
@@ -94,7 +94,9 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           ))}
         </article>
       </main>
-      <Footer />
+      <div className="mt-auto">
+        <Footer />
+      </div>
     </div>
   );
 }

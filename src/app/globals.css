@@ -181,6 +181,11 @@ html {
 html.dark {
   color-scheme: dark;
 }
+/* info pages: the document itself has the page colour too (the admin canvas is grey) */
+html:has(.legal-root),
+html:has(.legal-root) body {
+  background: var(--surface);
+}
 
 body {
   background: var(--canvas);
