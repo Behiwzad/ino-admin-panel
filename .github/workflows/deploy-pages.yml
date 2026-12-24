@@ -26,11 +26,11 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm ci
-      - name: Static export under /<repo-name>
+      - name: Static export (base path is empty on the custom domain, /<repo-name> without one)
         run: npm run build:pages
         env:
-          PAGES_BASE_PATH: /${{ github.event.repository.name }}
-          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_ORIGIN: https://${{ steps.pages.outputs.host }}
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
