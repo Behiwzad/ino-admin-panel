@@ -9,7 +9,6 @@ const ogCover = IMAGES["og-cover"];
 export const metadata: Metadata = {
   ...(siteOrigin ? { metadataBase: new URL(siteOrigin) } : {}),
   title: { absolute: "اینو — رزرو آنلاین نوبت سالن‌های زیبایی" },
-  other: { enamad: "45755534" }, // eNamad domain check
   description: "با اینو نوبت سالن مو، ناخن، آرایشگاه مردانه، پوست و اسپا را در چند ثانیه و بدون تماس تلفنی رزرو کنید.",
   openGraph: {
     title: "اینو — رزرو آنلاین نوبت سالن‌های زیبایی",
