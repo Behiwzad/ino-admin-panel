@@ -5,6 +5,30 @@ import { FOOTER, SOCIAL } from "./content";
 
 const LINK = "text-sm text-ink-2 transition-colors hover:text-primary-500";
 
+/* Official eNamad seal. Keep the id, code and referrer policy exactly as issued:
+   the seal only shows on ino-app.ir (not on localhost). */
+const ENAMAD = "id=9457404&Code=0aAFdsYo3OXT5eiUxeWiknTU6I2lAo4d";
+
+function Enamad() {
+  return (
+    <a
+      href={`https://trustseal.enamad.ir/?${ENAMAD}`}
+      target="_blank"
+      referrerPolicy="origin"
+      className="mt-5 grid size-28 place-items-center rounded-2xl bg-white p-2 text-center text-xs text-[#5c5c5c] ring-1 ring-line transition-shadow hover:shadow-md"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- must load straight from enamad.ir */}
+      <img
+        src={`https://trustseal.enamad.ir/logo.aspx?${ENAMAD}`}
+        referrerPolicy="origin"
+        alt="نماد اعتماد الکترونیکی"
+        className="max-h-full max-w-full cursor-pointer object-contain"
+        {...{ code: "0aAFdsYo3OXT5eiUxeWiknTU6I2lAo4d" }}
+      />
+    </a>
+  );
+}
+
 /* `home`: on the landing page, section links stay in-page so they scroll smoothly */
 export function Footer({ home = false }: { home?: boolean }) {
   const social = [
@@ -18,6 +42,7 @@ export function Footer({ home = false }: { home?: boolean }) {
         <div>
           <Logo home={home} />
           <p className="mt-4 max-w-xs text-sm leading-7 text-ink-2">اینو، پلتفرم رزرو آنلاین نوبت سالن‌های زیبایی، آرایشگاه‌ها و مراکز مراقبت پوست در سراسر ایران.</p>
+          <Enamad />
           {social.length > 0 && (
             <div className="mt-5 flex gap-2">
               {social.map(({ url, label, icon: Icon }) => (
